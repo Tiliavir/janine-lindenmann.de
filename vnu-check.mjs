@@ -11,6 +11,8 @@ import vnuJar from "vnu-jar";
 const filters = [
     ".*view-transition.*", // view transitions: not yet known to vnu
     ".*CSS: Parse Error.*",
+    ".*animation-timeline.*", // scroll-driven animations: not yet known to vnu
+    ".*animation-range.*", // scroll-driven animations: not yet known to vnu
 ];
 
 try {
