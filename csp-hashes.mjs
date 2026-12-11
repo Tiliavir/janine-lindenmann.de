@@ -15,7 +15,7 @@ const rootDir = (process.argv[2] || "public").replace(/\/$/, "");
 const placeholder = "__CSP_SCRIPT_HASHES__";
 const htaccessPath = `${rootDir}/.htaccess`;
 
-const scriptRe = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
+const scriptRe = /<script(\s[^>]*)?>([\s\S]*?)<\/script\b[^>]*>/gi;
 const handlerRe = /<[a-z][^>]*\son[a-z]+\s*=/i;
 
 const hashes = new Set();
