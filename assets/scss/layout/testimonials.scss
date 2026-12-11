@@ -39,7 +39,7 @@
     }
 
     &:hover,
-    &--next {
+    &:focus-visible {
       color: var(--color-canvas-tint);
       background-color: var(--color-primary);
     }
@@ -57,8 +57,14 @@
     padding: 0.25rem 0.25rem 1rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scrollbar-width: none;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
     scroll-behavior: smooth;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       scroll-behavior: auto;
