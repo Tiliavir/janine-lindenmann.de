@@ -7,7 +7,8 @@ https://www.janine-lindenmann.de
 
 ## Local Development
 
-You need a working hugo extended installation including dart-sass.
+You need Hugo extended and Dart Sass in the versions pinned in `.github/workflows/ci.yml`
+(both available as release binaries on GitHub).
 
 Install all required packages and run the first build to verify everything is working:
 
