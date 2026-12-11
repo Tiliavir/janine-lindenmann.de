@@ -27,15 +27,19 @@ const origin = new URL(business.url).origin;
 const problems = [];
 
 const escapedOrigin = origin.replaceAll(".", String.raw`\.`);
-const linkRe = new RegExp(`${escapedOrigin}(/[^\\s),]*)?`, "g");
+const linkRe = new RegExp(String.raw`${escapedOrigin}(/[^\s),]*)?`, "g");
 const paths = new Set([...llms.matchAll(linkRe)].map(([, path = "/"]) => path));
-for (const path of paths) {
-    const file = path.endsWith("/") ? `${path}index.html` : path;
-    try {
-        await fs.access(`${rootDir}${file}`);
-    } catch {
-        problems.push(`link ${origin}${path} has no page in ${rootDir}/`);
-    }
+const pageFile = (path) => (path.endsWith("/") ? `${path}index.html` : path);
+const missing = await Promise.all(
+    [...paths].map((path) =>
+        fs.access(`${rootDir}${pageFile(path)}`).then(
+            () => null,
+            () => path,
+        ),
+    ),
+);
+for (const path of missing.filter(Boolean)) {
+    problems.push(`link ${origin}${path} has no page in ${rootDir}/`);
 }
 
 const digits = (text) => text.replaceAll(/\D/g, "");
