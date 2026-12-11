@@ -28,6 +28,13 @@ To build the release version, use:
   hugo build --minify -d html -b https://www.janine-lindenmann.de
 ```
 
+## Preview on the NAS
+
+Every push to `main` (or a manual run of the *Preview image* workflow on any branch) builds the site with
+root-relative links and pushes an nginx image to `ghcr.io/tiliavir/janine-lindenmann.de:<branch>`
+(plus `:sha-<commit>`). Run it with port 80 mapped, e.g. `docker run -p 8080:80 ghcr.io/tiliavir/janine-lindenmann.de:main`.
+No PHP: the contact form does not work in the preview, and `.htaccess` (CSP) is not applied.
+
 ## Image Preprocessing
 
 ```bash
