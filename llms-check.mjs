@@ -1,7 +1,7 @@
 /*
  * Guards the hand-written public/llms.txt against drift from the built site:
- * every link to this site must point to a built page, and telephone and e-mail
- * must match the schema.org JSON-LD of the start page.
+ * every link to this site must point to a built page; telephone, e-mail and
+ * every named area served must match the schema.org JSON-LD of the start page.
  */
 
 import fs from "node:fs/promises";
@@ -47,8 +47,16 @@ if (!llms.includes(business.email)) {
     problems.push(`e-mail ${business.email} from JSON-LD is missing`);
 }
 
+for (const { name } of business.areaServed ?? []) {
+    if (name && !llms.includes(name)) {
+        problems.push(`area served "${name}" from JSON-LD is missing`);
+    }
+}
+
 if (problems.length) {
     console.error(`❌ llms.txt check failed:\n  ${problems.join("\n  ")}`);
     process.exit(1);
 }
-console.log(`🤖 llms.txt: ${paths.size} link(s), telephone and e-mail match`);
+console.log(
+    `🤖 llms.txt: ${paths.size} link(s), telephone, e-mail and areas served match`,
+);

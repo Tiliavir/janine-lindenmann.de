@@ -55,7 +55,7 @@ with the number of quotes (40s per 8 quotes) to keep the scroll speed.
 - `layouts/_default/baseof.html` contains the schema.org JSON-LD (`ProfessionalService`), canonical link, `vcs-git` link to this repo and Open Graph tags.
 - `static/llms.txt` is a hand-written summary of the site for LLMs ([llmstxt.org](https://llmstxt.org/)).
   **Update it whenever services, region, process or contact details change**, including its "Stand" line.
-  `npm run build` runs `llms-check.mjs`: every link must point to a built page, telephone and e-mail must match the JSON-LD.
+  `npm run build` runs `llms-check.mjs`: every link must point to a built page, telephone, e-mail and every named `areaServed` must match the JSON-LD.
 - Pages with `noindex: true` and `sitemap.disable: true` in their front matter (e.g. 401/404) are excluded from the sitemap and search engines.
 - Slider images need alt texts: `{{< image-slider images="a.webp,b.webp" alts="Text A|Text B" >}}`.
 
