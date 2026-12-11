@@ -30,7 +30,7 @@ To build the release version, use:
 
 ## Preview on the NAS
 
-Every push to `main` (or a manual run of the *Preview image* workflow on any branch) builds the site with
+Run the *Preview image* workflow manually (Actions → Run workflow, pick a branch). It builds the site with
 root-relative links and pushes an nginx image to `ghcr.io/tiliavir/janine-lindenmann.de:<branch>`
 (plus `:sha-<commit>`). Runs unprivileged on port 8080, e.g. `docker run -p 8080:8080 ghcr.io/tiliavir/janine-lindenmann.de:main`.
 No PHP: the contact form does not work in the preview, and `.htaccess` (CSP) is not applied.
