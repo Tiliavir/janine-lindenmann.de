@@ -47,7 +47,8 @@ No PHP: the contact form does not work in the preview, and `.htaccess` (CSP) is 
 
 The swipeable testimonials row on the start page is rendered by the `testimonials` shortcode
 from `data/testimonials.yaml`. Quote **verbatim**: exactly as written, typos and emojis included;
-mark omissions with `[...]`. First names only, no surnames. No links to Google on the page:
+mark omissions with `[...]` in the data; the page does not show the marker. First names only,
+no surnames; couples are joined with "und", never "&". The order in the data is the order on the page. No links to Google on the page:
 the optional `url` (Google review) is kept in the data for reference and is not rendered.
 
 ## Scroll effects
@@ -58,7 +59,7 @@ All in `assets/scss/utility/_scroll-effects.scss`:
   `is-visible` are added by script and therefore safelisted in `purgecss.mjs`).
 - `fly-left` / `fly-right` (ceremony tiles) fly in along an arc, scrubbed by the scroll position
   (CSS scroll-driven animations; the HTML validator does not know these properties yet, so
-  `postbuild` filters them). Browsers without support show the tiles statically.
+  `vnu-check.mjs` filters them). Browsers without support show the tiles statically.
 
 Without JavaScript or with reduced motion everything is shown right away.
 

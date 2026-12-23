@@ -13,7 +13,7 @@
     <div class="testimonials__row" id="testimonials-row">
         {{- range hugo.Data.testimonials }}
         <figure class="testimonial">
-            <blockquote>„{{ .text }}“</blockquote>
+            <blockquote>„{{ .text | replaceRE `\s*\[\.\.\.\]\s*` " " | strings.TrimSpace }}“</blockquote>
             <figcaption>{{ .name }}</figcaption>
         </figure>
         {{- end }}
