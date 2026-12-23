@@ -14,7 +14,9 @@ Gerne mache ich euch einen Vorschlag zu einem möglichen Ablauf. Die finale
 Entscheidung liegt natürlich immer bei euch, denn ihr als Familie steht an diesem Tag im Mittelpunkt.
 {{< /title-card >}}
 
-{{< collapsible title="Das zeichnet mich als Rednerin für Kinder&shy;willkommens&shy;feste aus" open="true" >}}
+<div class="band band--canvas details-band">
+
+{{< collapsible title="Das zeichnet mich als Rednerin für Kinder&shy;willkommens&shy;feste aus" >}}
 Ihr sollt euch an diesem besonderen Tag ganz und gar auf euch und euer Kind konzentrieren können, weshalb ich die
 Leitung der gesamten Zeremonie übernehme.
 
@@ -70,3 +72,5 @@ Ablauf liegt bei euch, denn es ist eure Zeremonie:
 
 Interesse geweckt? <a href="/kontakt/">Meldet euch gerne bei mir</a> und ich sende euch ein individuelles Angebot zu.
 {{< /collapsible >}}
+
+</div>

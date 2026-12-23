@@ -7,21 +7,15 @@ details {
         position: relative;
         font-weight: bold;
         cursor: pointer;
-        background-color: var(--color-canvas);
+        background-color: var(--color-canvas-tint);
         color: var(--color-primary);
         list-style: none;
-        padding: 1rem 4rem 1rem 0;
+        padding: 1rem 4rem 1rem 1.5rem;
+        border-radius: var(--border-radius-large);
 
-        &::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 100vw;
-            margin-left: calc(-50vw - 50vw);
-            background-color: var(--color-canvas);
-            z-index: 0;
+        /* Safari still draws its own marker */
+        &::-webkit-details-marker {
+            display: none;
         }
 
         &::after {

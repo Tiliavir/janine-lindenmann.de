@@ -170,6 +170,18 @@ img {
   background-color: var(--color-canvas);
   color: var(--color-primary);
   padding: 1rem;
+  border-radius: var(--border-radius-large);
+}
+
+/* beige band around the expanders of the ceremony pages */
+.details-band {
+  /* keeps the first expander's margin inside, no gap to the band above */
+  display: flow-root;
+
+  /* the "Meine Werte" box turns white on the band */
+  .highlight {
+    background-color: var(--color-canvas-tint);
+  }
 }
 
 .profile-picture {

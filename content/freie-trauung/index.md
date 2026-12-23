@@ -13,7 +13,9 @@ Gerne mache ich euch einen Vorschlag zu einem möglichen Ablauf. Die finale
 Entscheidung liegt natürlich immer bei euch, denn ihr steht an diesem Tag im Mittelpunkt.
 {{< /title-card >}}
 
-{{< collapsible title="Das zeichnet mich als Traurednerin aus" open="true" >}}
+<div class="band band--canvas details-band">
+
+{{< collapsible title="Das zeichnet mich als Traurednerin aus" >}}
 Mit viel Wertschätzung stelle ich euch, eure Liebe und eure Persönlichkeit in den Mittelpunkt eurer Zeremonie. Es ist
 euer Moment und meine Worte unterstreichen diesen mit Klarheit und Tiefgang.
 Ich möchte euch mit meinen Worten ein Geschenk überreichen, das so besonders und individuell ist, dass ich es nur euch
@@ -53,7 +55,7 @@ Ablauf liegt bei euch, denn es ist eure Zeremonie:
 0. Ringtausch mit Eheversprechen
 0. Kuss
 0. Auszug
-   {{< /collapsible >}}
+{{< /collapsible >}}
 
 {{< collapsible title="Mein Angebot" >}}
 
@@ -69,3 +71,5 @@ Ablauf liegt bei euch, denn es ist eure Zeremonie:
 
 Interesse geweckt? <a href="/kontakt/">Meldet euch gerne bei mir</a> und ich sende euch ein individuelles Angebot zu.
 {{< /collapsible >}}
+
+</div>
