@@ -2,7 +2,7 @@
     {{- $level := .Get "headingLevel" | default "2" }}
     <div class="form-outer__intro fx-up">
         {{ printf "<h%s>Ich freue mich auf eure Anfrage!</h%s>" $level $level | safeHTML }}
-        <a class="form-outer__whatsapp" href="https://wa.me/4915679604716" target="_blank" rel="noopener">Per WhatsApp schreiben</a>
+        <a class="form-outer__whatsapp" href="https://wa.me/4915679604716" target="_blank" rel="noopener">Per WhatsApp schreiben<span class="form-outer__whatsapp-number">+49 156 7960 4716</span></a>
     </div>
     <form id="contactForm" class="contact-form">
         <div class="contact-form__field">
