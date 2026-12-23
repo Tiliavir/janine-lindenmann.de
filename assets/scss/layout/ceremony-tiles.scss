@@ -59,7 +59,14 @@
     color: var(--color-primary);
   }
 
-  &:hover &__more {
+  /* only real hover: touch devices keep :hover on the last tapped tile */
+  @media (hover: hover) {
+    &:hover &__more {
+      text-decoration: underline;
+    }
+  }
+
+  &:focus-visible &__more {
     text-decoration: underline;
   }
 
