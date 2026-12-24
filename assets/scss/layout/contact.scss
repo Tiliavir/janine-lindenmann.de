@@ -72,12 +72,6 @@
       background-color: var(--color-canvas);
     }
 
-    &-number {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 400;
-    }
-
     @media screen and (max-width: 50rem) {
       display: block;
       text-align: center;
