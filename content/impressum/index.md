@@ -26,6 +26,19 @@ Zielrebenweg 8
 
 ---
 
+## Bildnachweise
+
+Die Fotos auf dieser Website stammen unter anderem von den folgenden Fotografinnen und Fotografen. Die Urheberrechte
+liegen bei den jeweiligen Urhebern:
+
+- Faye Schicht (lovestoriesbyher)
+- La Mare Fotografie
+- Anna Huber Fotografie
+- The Roleas
+- Dear Kathie Fotografie
+
+---
+
 ## Haftungsausschluss
 
 ### Inhalt des Onlineangebotes

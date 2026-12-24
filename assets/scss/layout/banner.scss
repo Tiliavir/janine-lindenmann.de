@@ -72,6 +72,12 @@
     img {
       width: 100%;
       min-height: 100px;
+
+      /* phone size, also on tablets; the brand row is left aligned */
+      @media screen and (max-width: 50rem) {
+        width: min(100%, 19rem);
+        margin-left: 0;
+      }
     }
   }
 
@@ -114,6 +120,13 @@
     border: 0;
     border-radius: 0;
     display: none;
+
+    &:hover,
+    &:active,
+    &:focus {
+      color: var(--color-canvas);
+      background-color: var(--color-ui-float);
+    }
 
     @media screen and (max-width: 50rem) {
       display: block;
