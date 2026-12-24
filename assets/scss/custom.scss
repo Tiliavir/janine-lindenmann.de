@@ -236,6 +236,10 @@ img {
     filter: blur(10px);
   }
 
+  &.wide-image {
+    grid-template-rows: 100%;
+  }
+
   &.wide-image .image {
     width: 100%;
     height: 100%;
