@@ -5,7 +5,7 @@ description: Ein Kinderwillkommensfest als weltliche Alternative zur Taufe – i
 keywords: [ "alternative Taufe", "freie Taufe", "Kiwi", "Willkommenszeremonie", "Kind", "Baby", "Neugeborenes", "weltlich", "Familienfeier", "Freie Rednerin", "Schwarzwald", "Hochrhein", "Deutschschweiz", "Kaiserstuhl", "Freiburg", "individuelle Zeremonie", "emotional", "mit Herz", "Symbolische Handlung", "freies Sprechen", "Authentizität", "Nachhaltigkeit", "Gewissenhaftigkeit", "Klarheit" ]
 ---
 
-{{< image-slider classes="wide-image" isAboveTheFold=true images="welcome-child-1.webp,welcome-child-2.webp,welcome-child-3.webp" alts="Babyhand hält den Finger eines Erwachsenen|Verzierte Kekse in Form von Babybodys, Sternen und Vögeln|Festlich gedeckter Tisch im Garten mit Wimpelketten und Luftballons" >}}
+{{< image-slider classes="wide-image" isAboveTheFold=true images="welcome-child-1.webp,welcome-child-2.webp,welcome-child-3.webp" alts="Babyhand hält den Finger eines Erwachsenen|Verzierte Kekse in Form von Babybodys, Sternen und Vögeln|Bemalte Holzkiste mit Wal und Meerestieren, verschlossen mit einem Schloss" >}}
 
 # Kinderwillkommensfest
 
