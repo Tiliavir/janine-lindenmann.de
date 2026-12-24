@@ -1,0 +1,8 @@
+{{- /* URL of a page resource with a content hash in the file name (cache busting: images are cached for 1 year).
+       Param: file name */ -}}
+{{- $name := .Get 0 -}}
+{{- with .Page.Resources.GetMatch $name -}}
+    {{- (. | fingerprint).RelPermalink -}}
+{{- else -}}
+    {{- errorf "fingerprint: %q not found (%s)" $name .Page.File.Path -}}
+{{- end -}}
