@@ -31,7 +31,7 @@ Zielrebenweg 8
 Die Fotos auf dieser Website stammen unter anderem von den folgenden Fotografinnen und Fotografen. Die Urheberrechte
 liegen bei den jeweiligen Urhebern:
 
-- Jessy Stapf
+- Faye Schicht (lovestoriesbyher)
 - La Mare Fotografie
 - Anna Huber Fotografie
 - The Roleas
