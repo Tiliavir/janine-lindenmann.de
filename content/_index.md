@@ -16,7 +16,7 @@ description: In meinen Zeremonien erwarten euch echte Worte mit Tiefgang, die na
         </div>
         <div class="split-30 mobile-50">
             <div class="profile-picture">
-                <img src="janine.webp" alt="Janine Lindenmann">
+                <img src="{{< fingerprint "janine.webp" >}}" alt="Janine Lindenmann">
             </div>
         </div>
     </div>
