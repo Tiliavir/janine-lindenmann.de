@@ -1,4 +1,12 @@
 .form-outer {
+  --form-text: var(--color-canvas);
+  --form-cta: var(--color-canvas);
+  --form-cta-hover: var(--color-flower-light);
+  --form-field-text: var(--color-canvas);
+  --form-field-background: rgb(241 232 219 / 10%);
+  --form-field-autofill: #865d57; /* field background on the band, opaque */
+  --form-field-border: rgb(241 232 219 / 60%);
+
   display: flex;
   flex-wrap: wrap;
   gap: 2rem 3rem;
@@ -32,11 +40,28 @@
       left: -6rem;
       width: 26rem;
       height: 30rem;
+      opacity: 0.15; /* shows through the fields */
     }
   }
 
   @media screen and (max-width: 50rem) {
     padding: 3rem 0;
+  }
+
+  /* accessible variant: opaque sand fields with dark text */
+  @media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
+    --form-text: var(--color-flower-light);
+    --form-cta: var(--color-flower-light);
+    --form-cta-hover: var(--color-canvas);
+    --form-field-text: var(--color-text);
+    --form-field-background: var(--color-flower-light);
+    --form-field-autofill: var(--color-flower-light);
+    --form-field-border: var(--color-flower-light);
+  }
+
+  /* the lighter beige has more contrast on the band */
+  @media (prefers-contrast: more) {
+    --form-text: var(--color-canvas);
   }
 
   /* own page: keep the active menu marker visible above the band */
@@ -52,7 +77,7 @@
       margin: 0 0 1.5rem;
       font-size: clamp(1.7rem, 3vw, 2.4rem);
       line-height: 1.2;
-      color: var(--color-canvas-tint);
+      color: var(--form-text);
     }
   }
 
@@ -62,14 +87,14 @@
     font-weight: 600;
     text-decoration: none;
     color: var(--color-primary);
-    background-color: var(--color-canvas-tint);
+    background-color: var(--form-cta);
     background-image: none;
     text-align: center;
     border-radius: 999px;
 
     &:hover {
       color: var(--color-primary);
-      background-color: var(--color-canvas);
+      background-color: var(--form-cta-hover);
     }
 
     @media screen and (max-width: 50rem) {
@@ -104,7 +129,7 @@
     margin: 0;
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--color-canvas-tint);
+    color: var(--form-text);
   }
 
   input,
@@ -114,11 +139,34 @@
     margin: 0;
     padding: 0.75rem;
     font-size: 1rem;
-    color: var(--color-text);
-    background-color: var(--color-canvas-tint);
-    border: 0;
+    color: var(--form-field-text);
+    background-color: var(--form-field-background);
+    border: 1px solid var(--form-field-border);
     border-radius: var(--border-radius-small);
     box-sizing: border-box;
+
+    &:hover,
+    &:focus {
+      border-color: var(--form-text);
+      box-shadow: none;
+    }
+
+    &:focus {
+      outline: 2px solid var(--form-text);
+      outline-offset: 2px;
+    }
+
+    /* browsers paint autofilled fields in their own colours */
+    &:-webkit-autofill {
+      -webkit-text-fill-color: var(--form-field-text);
+      box-shadow: 0 0 0 100px var(--form-field-autofill) inset;
+    }
+  }
+
+  /* the opened list has its own, light background */
+  option {
+    color: var(--color-text);
+    background-color: var(--color-canvas);
   }
 
   textarea {
@@ -133,8 +181,11 @@
     &::-webkit-calendar-picker-indicator {
       width: 1.5rem;
       height: 1.5rem;
-      color: transparent;
-      background: url("/img/icons/calendar.svg") center / contain no-repeat;
+      background: var(--form-field-text);
+      mask-image: url("/img/icons/calendar.svg");
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      mask-position: center;
       opacity: 1;
       cursor: pointer;
     }
@@ -147,15 +198,15 @@
     padding: 0.85rem 2rem;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--color-canvas-tint);
+    color: var(--form-text);
     background-color: transparent;
-    border: 2px solid var(--color-canvas-tint);
+    border: 2px solid var(--form-text);
     border-radius: 999px;
     cursor: pointer;
 
     &:hover {
       color: var(--color-primary);
-      background-color: var(--color-canvas-tint);
+      background-color: var(--form-text);
     }
 
     @media screen and (max-width: 50rem) {
