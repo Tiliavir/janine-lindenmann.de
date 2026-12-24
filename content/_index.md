@@ -4,7 +4,7 @@ hideTitle: true
 description: In meinen Zeremonien erwarten euch echte Worte mit Tiefgang, die nachhaltig im Herzen wirken.
 ---
 
-{{< image-slider classes="wide-image" isAboveTheFold=true images="banner-1.webp,banner-2.webp" alts="Janine Lindenmann lächelnd mit Mikrofon|Janine Lindenmann hält eine Traurede vor einem Brautpaar und seinen Gästen unter freiem Himmel" >}}
+{{< image-slider classes="wide-image" isAboveTheFold=true images="banner-1.webp,banner-2.webp,banner-3.webp,banner-4.webp,banner-5.webp,banner-6.webp" alts="Janine Lindenmann lacht mit einem Brautpaar unter einem Traubogen mit Blumen|Janine Lindenmann spricht ins Mikrofon, neben ihr sitzt ein lachendes Brautpaar im Garten|Janine Lindenmann hält eine Traurede vor einem Brautpaar und seinen Gästen unter freiem Himmel|Brautpaar küsst sich vor applaudierenden Gästen, dahinter Rauch in Regenbogenfarben|Janine Lindenmann lacht mit einem Brautpaar, das sich an den Händen hält|Janine Lindenmann traut ein Brautpaar zwischen Obstbäumen" >}}
 
 {{< title-card title="Euer Moment – meine Worte" tagline="Klar. Tiefgründig. Ergreifend." >}}{{< /title-card >}}
 

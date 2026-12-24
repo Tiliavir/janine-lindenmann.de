@@ -5,7 +5,7 @@ description: Gestaltet eure Zeremonie nach euren Wünschen – romantisch, moder
 keywords: [ "freie Trauung", "Freie Rednerin", "Traurednerin", "Hochzeit", "Schwarzwald", "Hochrhein", "Deutschschweiz", "Kaiserstuhl", "Freiburg", "individuelle Zeremonie", "romantische Trauung", "moderne Hochzeit", "emotional", "mit Herz", "Symbolische Handlung", "Traurede", "freies Sprechen", "Authentizität", "Nachhaltigkeit", "Gewissenhaftigkeit", "Klarheit"]
 ---
 
-{{< image-slider classes="wide-image" isAboveTheFold=true images="wedding-1.webp,wedding-2.webp,wedding-3.webp,wedding-4.webp" alts="Weiße Stühle mit Blumenschmuck bei einer Trauung im Freien|Brautpaar hält sich an den Händen|Mit Blumen geschmückter Traubogen und Stuhlreihen auf einer Wiese mit Hügellandschaft|Brautpaar sitzt lachend auf einer Bank unter einer Trauerweide" >}}
+{{< image-slider classes="wide-image" isAboveTheFold=true images="wedding-1.webp,wedding-2.webp,wedding-3.webp,wedding-4.webp,wedding-5.webp,wedding-6.webp,wedding-7.webp" alts="Brautpaar sitzt nebeneinander und lächelt sich an|Brautstrauß mit Calla und Orchideen auf einem Stehtisch, im Hintergrund das Brautpaar|Zwei Büchlein mit Eheversprechen und ein Fächer auf einem weißen Stuhl neben Blumen|Janine Lindenmann spricht ins Mikrofon, neben ihr sitzt ein lachendes Brautpaar im Garten|Traubogen und Stuhlreihen mit Blumenschmuck auf einer Wiese am See vor Bergen|Brautpaar hält sich an den Händen|Brautpaar sitzt Hand in Hand unter einem Traubogen mit Blumen" >}}
 
 {{< title-card title="Freie Trauung" icon="/img/icons/wedding.svg" variant="wedding" >}}
 Eine freie Trauung bietet euch die Möglichkeit, ganz frei zu entscheiden, wie ihr euch euer Eheversprechen geben möchtet.
