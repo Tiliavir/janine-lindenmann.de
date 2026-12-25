@@ -29,6 +29,13 @@ To build the release version, use:
   hugo build --minify -d html -b https://www.janine-lindenmann.de
 ```
 
+## Releasing
+
+In the pull request, set the new version (`YY.MM.DD`) in `package.json` and `package-lock.json`, add a section
+`## [YY.MM.DD] - YYYY-MM-DD` to [CHANGELOG.md](CHANGELOG.md), then merge. The deploy workflow sees the untagged version,
+builds and validates the site, uploads it, and creates the tag and the GitHub release. Never push tags by hand.
+Further releases on the same day get `-1`, `-2` … appended. Changes that do not affect the site need no new version.
+
 ## Preview on the NAS
 
 Run the *Preview image* workflow manually (Actions → Run workflow, pick a branch). It builds the site with

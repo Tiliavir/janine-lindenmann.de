@@ -1,20 +1,58 @@
-name: 🚀 Deploy website on tag
+name: 🚀 Deploy website on new version
+
+# A push to main whose package.json version has no tag yet releases that version:
+# build, deploy via FTPS, tag and GitHub release with the changelog section.
 on:
   push:
-    tags:
-      - '*'
-permissions:
-  contents: write
-jobs:
-  build:
-    if: github.event.base_ref == 'refs/heads/main'
+    branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: v
+        name: 🔎 Untagged version?
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          set +e
+          git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null
+          status=$?
+          set -e
+          case "$status" in
+            0) echo "release=false" >> "$GITHUB_OUTPUT" ;;
+            2) echo "release=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
+  release:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # release-diff branch, tag and GitHub release
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           submodules: true
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+      - name: 📝 Changelog section
+        run: |
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"
       - name: ↧ Install Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -36,15 +74,13 @@ jobs:
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: ⚙ Build
         run: npm run build
-      - name: 🏷️ Get tag name
-        run: echo "TAG_NAME=$(echo ${GITHUB_REF#refs/*/} | tr / -)" >> $GITHUB_ENV
       - name: 📂 Archive
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: release-diff
           folder: public
           clean: true
-          commit-message: Release ${{ env.TAG_NAME }}
+          commit-message: Release ${{ env.VERSION }}
       - name: 🎉 Deploy
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -56,3 +92,7 @@ jobs:
           server-dir: /
           security: loose
           port: 21
+      - name: 🏷️ Tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
