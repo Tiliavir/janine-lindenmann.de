@@ -7,7 +7,7 @@ https://www.janine-lindenmann.de
 
 ## Local Development
 
-You need Hugo extended and Dart Sass in the versions pinned in `.github/workflows/ci.yml`
+You need Hugo extended and Dart Sass in the versions pinned in `.github/actions/setup/action.yml`
 (both available as release binaries on GitHub).
 
 Install all required packages and run the first build to verify everything is working:
@@ -31,9 +31,9 @@ To build the release version, use:
 
 ## Releasing
 
-In the pull request, set the new version (`YY.MM.DD`) in `package.json` and `package-lock.json`, add a section
-`## [YY.MM.DD] - YYYY-MM-DD` to [CHANGELOG.md](CHANGELOG.md), then merge. The deploy workflow sees the untagged version,
-builds and validates the site, uploads it, and creates the tag and the GitHub release. Never push tags by hand.
+In the pull request, add a section `## [YY.MM.DD] - YYYY-MM-DD` at the top of [CHANGELOG.md](CHANGELOG.md), then merge.
+`CHANGELOG.md` is the only place with the version. The deploy workflow sees the untagged version, builds and validates
+the site, uploads it, and creates the tag and the GitHub release. Never push tags by hand.
 Further releases on the same day get `-1`, `-2` … appended. Changes that do not affect the site need no new version.
 
 ## Preview on the NAS

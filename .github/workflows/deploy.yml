@@ -1,6 +1,6 @@
 name: 🚀 Deploy website on new version
 
-# A push to main whose package.json version has no tag yet releases that version:
+# A push to main whose newest CHANGELOG.md version has no tag yet releases that version:
 # build, deploy via FTPS, tag and GitHub release with the changelog section.
 on:
   push:
@@ -24,7 +24,8 @@ jobs:
       - id: v
         name: 🔎 Untagged version?
         run: |
-          version="$(node -p 'require("./package.json").version')"
+          version="$(sed -nE 's/^## \[([0-9]{2}\.[0-9]{2}\.[0-9]{2}(-[0-9]+)?)\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$/\1/p' CHANGELOG.md | head -n 1)"
+          test -n "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           set +e
           git ls-remote --exit-code --tags origin "refs/tags/$version" > /dev/null
@@ -53,25 +54,10 @@ jobs:
         run: |
           awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"
-      - name: ↧ Install Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24.x
-      - name: ↧ npm ci
-        run: npm ci --ignore-scripts
+      - name: ⚛ Setup
+        uses: ./.github/actions/setup
       - name: 🔍 Lint
         run: npm run lint
-      - name: ⚛ Setup Hugo
-        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
-        with:
-          hugo-version: '0.169.0'
-          extended: true
-      - name: ↧ Install Dart Sass
-        env:
-          DART_SASS_VERSION: '1.108.1'
-        run: |
-          curl --proto "=https" --tlsv1.2 -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
       - name: ⚙ Build
         run: npm run build
       - name: 📂 Archive
