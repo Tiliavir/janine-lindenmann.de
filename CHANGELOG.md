@@ -4,6 +4,13 @@ Notable changes to the website. Format: [Keep a Changelog](https://keepachangelo
 versions by date (`YY.MM.DD`, further releases on the same day get `-1`, `-2` …).
 Releasing: see [README](README.md#releasing). Dependency updates are not listed.
 
+## [26.12.29] - 2026-12-29
+
+### Changed
+
+- Mobile menu: full-screen in brown, growing out of a round menu button, with the current page underlined and links to e-mail, phone, WhatsApp and Instagram. The line below the header is thinner. Desktop stays the same.
+- The menu closes with Escape.
+
 ## [26.12.24-1] - 2026-12-24
 
 ### Fixed

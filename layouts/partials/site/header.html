@@ -29,11 +29,11 @@
         {{- end }}
       </div>
       <button id="nav-toggle" type="button" class="banner__nav-toggle" title="Navigation öffnen" aria-label="Navigation öffnen" aria-controls="site-nav" aria-expanded="false">
-        ☰
+        <span class="banner__nav-icon"></span>
       </button>
     </header>
 
-    <nav id="site-nav" class="banner__nav" aria-label="Hauptnavigation">
+    <nav id="site-nav" class="banner__nav banner__nav--main" aria-label="Hauptnavigation">
       <ul>
         {{- $currentURL := .RelPermalink }}
         {{- range .Site.Menus.main }}
@@ -55,6 +55,9 @@
         </li>
         {{- end }}
       </ul>
+      <p class="banner__contact">
+        {{- partial "site/contact-links.html" (slice "email" "phone" "whatsapp" "instagram") }}
+      </p>
     </nav>
   </div>
 </div>

@@ -9,7 +9,6 @@ const navMenu = document.querySelector("#site-nav");
 // close the nav menu
 const closeNav = () => {
     navMenu.classList.remove("banner__nav--open");
-    navToggle.innerHTML = "☰";
     navToggle.title = "Navigation öffnen";
     navToggle.setAttribute("aria-label", "Navigation öffnen");
     navToggle.setAttribute("aria-expanded", "false");
@@ -18,7 +17,6 @@ const closeNav = () => {
 // open the nav menu
 const openNav = () => {
     navMenu.classList.add("banner__nav--open");
-    navToggle.innerHTML = "×";
     navToggle.title = "Navigation schließen";
     navToggle.setAttribute("aria-label", "Navigation schließen");
     navToggle.setAttribute("aria-expanded", "true");
@@ -37,6 +35,14 @@ document.addEventListener("click", (e) => {
         !navMenu.contains(e.target)
     ) {
         closeNav();
+    }
+});
+
+// listen for Escape to close nav and return to the menu button
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("banner__nav--open")) {
+        closeNav();
+        navToggle.focus();
     }
 });
 
