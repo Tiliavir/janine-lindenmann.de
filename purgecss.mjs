@@ -35,6 +35,7 @@ const processHTMLFile = async (filepath) => {
         safelist: [
             "is-active",
             "banner__nav--open",
+            "banner--float",
             "message-box",
             "success",
             "error",

@@ -6,13 +6,6 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: scroll;
-
-    /* the page behind the full-screen mobile menu stays put */
-    @media screen and (max-width: 50rem) {
-        &:has(.banner__nav--open) {
-            overflow-y: hidden;
-        }
-    }
 }
 
 .site {
