@@ -4,6 +4,12 @@ Notable changes to the website. Format: [Keep a Changelog](https://keepachangelo
 versions by date (`YY.MM.DD`, further releases on the same day get `-1`, `-2` …).
 Releasing: see [README](README.md#releasing). Dependency updates are not listed.
 
+## [26.12.30] - 2026-12-30
+
+### Removed
+
+- The new mobile menu from 26.12.29, released by mistake. The previous menu is back.
+
 ## [26.12.29] - 2026-12-29
 
 ### Changed
